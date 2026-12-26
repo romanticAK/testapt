@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>功能测试数字人 testapt 介绍</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --primary-light: #14b8a6;
+    --accent: #6366f1;
+    --bg: #f0fdfa;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --code-bg: #1e293b;
+    --code-text: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.10);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+}
+
+/* ── Hero ──────────────────────────────────────────── */
+.hero {
+    background: linear-gradient(135deg, #0d9488 0%, #0891b2 50%, #6366f1 100%);
+    color: white;
+    padding: 64px 40px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 48px;
+    background: var(--bg);
+    border-radius: 100% 100% 0 0 / 100% 100% 0 0;
+}
+.hero-icon {
+    width: 72px; height: 72px;
+    margin: 0 auto 20px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.hero-icon svg { width: 40px; height: 40px; stroke: white; fill: none; stroke-width: 1.8; }
+.hero h1 {
+    font-size: 2.4em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.hero-tagline {
+    font-size: 1.05em;
+    opacity: 0.92;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-weight: 400;
+}
+.hero-badges {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+.hero-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.82em;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+}
+
+/* ── Layout ────────────────────────────────────────── */
+.layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1280px;
+    margin: 0 auto;
+    gap: 0;
+    padding: 0 32px;
+}
+
+/* ── Sidebar ───────────────────────────────────────── */
+.sidebar-nav {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 32px 0;
+    padding-right: 20px;
+}
+.nav-brand {
+    font-size: 1.3em;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 20px;
+    padding-left: 16px;
+    letter-spacing: -0.02em;
+}
+.nav-list { list-style: none; }
+.nav-item { margin-bottom: 2px; }
+.nav-item a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.nav-item a:hover {
+    background: rgba(13,148,136,0.08);
+    color: var(--primary-dark);
+}
+.nav-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    background: var(--border);
+    color: var(--text-muted);
+    border-radius: 6px;
+    font-size: 0.75em;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.nav-item a:hover .nav-num {
+    background: var(--primary);
+    color: white;
+}
+.nav-sub { margin-bottom: 1px; }
+.nav-sub a {
+    padding: 5px 16px 5px 48px;
+    font-size: 0.82em;
+    font-weight: 400;
+    color: var(--text-muted);
+    border-radius: 6px;
+}
+.nav-sub a:hover {
+    color: var(--primary-dark);
+    background: rgba(13,148,136,0.05);
+}
+
+/* ── Main content ──────────────────────────────────── */
+.main-content {
+    padding: 32px 0 64px 40px;
+    min-width: 0;
+}
+
+/* ── Section ───────────────────────────────────────── */
+.content-section {
+    margin-bottom: 56px;
+    scroll-margin-top: 24px;
+}
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+}
+.section-number {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(13,148,136,0.3);
+}
+.section-title {
+    font-size: 1.65em;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+/* ── Subsection ────────────────────────────────────── */
+.subsection {
+    margin-top: 32px;
+    scroll-margin-top: 24px;
+}
+.subsection-title {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 14px;
+    padding-left: 14px;
+    border-left: 4px solid var(--primary);
+    line-height: 1.4;
+}
+
+/* ── Typography ────────────────────────────────────── */
+.main-content p { margin-bottom: 14px; color: var(--text); }
+.main-content strong { color: var(--text); font-weight: 700; }
+.main-content em { color: var(--text-muted); font-style: italic; }
+.main-content code {
+    background: #f1f5f9;
+    color: #0f766e;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+    font-size: 0.88em;
+    font-weight: 500;
+}
+.main-content a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent);
+}
+.sub-heading {
+    font-weight: 700;
+    color: var(--text);
+    margin: 20px 0 10px;
+    font-size: 1.05em;
+}
+blockquote {
+    border-left: 4px solid var(--primary-light);
+    background: rgba(20,184,166,0.06);
+    padding: 14px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* ── Lists ─────────────────────────────────────────── */
+.main-content ul, .main-content ol {
+    margin: 12px 0 16px;
+    padding-left: 24px;
+}
+.main-content li { margin-bottom: 8px; line-height: 1.7; }
+
+/* ── Tables ────────────────────────────────────────── */
+.table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+thead {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+}
+th { padding: 12px 16px; text-align: left; font-weight: 600; white-space: nowrap; }
+td { padding: 11px 16px; border-top: 1px solid var(--border); color: var(--text); }
+tbody tr:hover { background: rgba(13,148,136,0.04); }
+tbody tr:nth-child(even) { background: #f8fafc; }
+
+/* ── Code blocks ───────────────────────────────────── */
+pre.code-block {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 24px 28px;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 20px 0;
+    font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+    font-size: 0.85em;
+    line-height: 1.65;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+}
+pre.code-block::before {
+    content: '';
+    position: absolute;
+    top: 16px; left: 16px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #f87171;
+    box-shadow: 20px 0 0 #fbbf24, 40px 0 0 #34d399;
+}
+pre.code-block code {
+    display: block;
+    padding-top: 16px;
+    background: transparent;
+    color: inherit;
+}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .layout { grid-template-columns: 220px 1fr; padding: 0 20px; }
+    .main-content { padding-left: 24px; }
+}
+@media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; padding: 0 16px; }
+    .sidebar-nav { display: none; }
+    .main-content { padding-left: 0; }
+    .hero { padding: 48px 24px 40px; }
+    .hero h1 { font-size: 1.8em; }
+    .section-title { font-size: 1.35em; }
+    .subsection-title { font-size: 1.1em; }
+}
+@media print {
+    body { background: white; }
+    .hero { padding: 32px; }
+    .hero::after { display: none; }
+    .sidebar-nav { display: none; }
+    .layout { grid-template-columns: 1fr; max-width: 100%; padding: 0; }
+    .main-content { padding: 24px; }
+    pre.code-block { page-break-inside: avoid; }
+    .content-section { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+    </div>
+    <h1>功能测试数字人 testapt 介绍</h1>
+    <p class="hero-tagline">一句话：testapt 像新人一样学习业务 → 写入知识库 → 长期复用记忆完成填表/提交/审批/执行功能测试。</p>
+    <div class="hero-badges">
+        <span class="hero-badge">会学习</span>
+        <span class="hero-badge">会沉淀</span>
+        <span class="hero-badge">会执行</span>
+        <span class="hero-badge">成长型测试工程师</span>
+    </div>
+</div>
+
+<div class="layout">
+    <nav class="sidebar-nav">
+<div class="nav-brand">testapt</div>
+<ul class="nav-list">
+<li class="nav-item"><a href="#sec-1"><span class="nav-num">1</span>1. 它是什么</a></li>
+<li class="nav-item"><a href="#sec-2"><span class="nav-num">2</span>2. 设计思想</a></li>
+<li class="nav-sub"><a href="#sub-2.1">2.1 先学后测，知识驱动</a></li>
+<li class="nav-sub"><a href="#sub-2.2">2.2 长期记忆外置：知识库是唯一业务记忆</a></li>
+<li class="nav-sub"><a href="#sub-2.3">2.3 能力与知识分离</a></li>
+<li class="nav-sub"><a href="#sub-2.4">2.4 闭环与硬约束</a></li>
+<li class="nav-item"><a href="#sec-3"><span class="nav-num">3</span>3. 设计架构</a></li>
+<li class="nav-sub"><a href="#sub-3.1">3.1 分层视图</a></li>
+<li class="nav-sub"><a href="#sub-3.2">3.2 目录职责</a></li>
+<li class="nav-sub"><a href="#sub-3.3">3.3 前端仓库自动学习</a></li>
+<li class="nav-item"><a href="#sec-4"><span class="nav-num">4</span>4. 关键机制</a></li>
+<li class="nav-sub"><a href="#sub-4.1">4.1 全自动登录：一次发现，长期重放</a></li>
+<li class="nav-sub"><a href="#sub-4.2">4.2 工具路由：按场景选最快最稳的路径</a></li>
+<li class="nav-sub"><a href="#sub-4.3">4.3 报告与缺陷闭环</a></li>
+<li class="nav-sub"><a href="#sub-4.4">4.4 知识一致性</a></li>
+<li class="nav-item"><a href="#sec-5"><span class="nav-num">5</span>5. 使用策略</a></li>
+<li class="nav-sub"><a href="#sub-5.1">5.1 分阶段培养路线</a></li>
+<li class="nav-sub"><a href="#sub-5.2">5.2 按环境控制自主度</a></li>
+<li class="nav-sub"><a href="#sub-5.3">5.3 三档决策，不猜不编</a></li>
+<li class="nav-sub"><a href="#sub-5.4">5.4 常用指令速查</a></li>
+<li class="nav-item"><a href="#sec-6"><span class="nav-num">6</span>6. 产物与价值</a></li>
+<li class="nav-item"><a href="#sec-7"><span class="nav-num">7</span>7. 快速上手</a></li>
+<li class="nav-item"><a href="#sec-8"><span class="nav-num">8</span>8.常见问题（FAQ）</a></li>
+</ul>
+</nav>
+
+    <div class="main-content">
+        <section class="content-section" id="sec-1">
+<div class="section-header">
+<div class="section-number">1</div>
+<h2 class="section-title">1. 它是什么</h2>
+</div>
+<p>testapt 不是&quot;一次性跑脚本的工具&quot;，而是一个带长期记忆的测试智能体。它像新人一样先熟悉系统，把业务规则、页面字段、操作流程写进知识库，再在后续任务中不断复用这份记忆去填表、提交、审批、按用例做功能测试。</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>工作模式</th><th>用途</th><th>典型触发方式</th></tr></thead>
+<tbody>
+<tr><td>学习模式</td><td>探索页面、学业务规则、把知识写进知识库</td><td>&quot;学习一下 XX 页面&quot;&quot;记住这个规则&quot;</td></tr>
+<tr><td>建库模式</td><td>新建系统/模块的知识库（仅手动触发）</td><td>&quot;给 XX 建知识库&quot;</td></tr>
+<tr><td>执行模式</td><td>填表、提交、审批、按用例做功能测试</td><td>&quot;帮我提交 XX&quot;&quot;按这条用例测一下&quot;</td></tr>
+</tbody></table></div>
+
+<div class="sub-heading">能力边界</div>
+
+<ul>
+<li>只做<strong>正常功能测试</strong>，禁止一切安全测试（SQL 注入、XSS、越权、凭证伪造等）。</li>
+<li>不凭空编造系统行为、节点码、字段取值；不确定时先问人或先探索。</li>
+<li>默认后台无头运行，不弹浏览器窗口。</li>
+</ul>
+</section>
+<section class="content-section" id="sec-2">
+<div class="section-header">
+<div class="section-number">2</div>
+<h2 class="section-title">2. 设计思想</h2>
+</div>
+<p>testapt 的设计围绕四个原则展开：</p>
+<div class="subsection" id="sub-2.1">
+<h3 class="subsection-title">2.1 先学后测，知识驱动</h3>
+<p>新人还没熟悉系统就丢大量用例，只会误判。testapt 把&quot;学&quot;和&quot;测&quot;拆成阶段：前 1–2 个月以学习和沉淀为主，等首页、主流程、字段规则都进了知识库，才逐步放量跑用例。测试的准确性来自知识，而不是模型的临场猜测。</p>
+</div>
+<div class="subsection" id="sub-2.2">
+<h3 class="subsection-title">2.2 长期记忆外置：知识库是唯一业务记忆</h3>
+<p>系统的业务事实不塞进提示词，而是落在 <code>系统知识库/</code> 的七类结构化文件里：</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>文件</th><th>沉淀内容</th></tr></thead>
+<tbody>
+<tr><td><code>01-系统概览.md</code></td><td>环境 URL、登录机制、接口、模块路由</td></tr>
+<tr><td><code>02-业务规则.md</code></td><td>业务类型规则、节点码、校验、取值约束</td></tr>
+<tr><td><code>03-页面字段.md</code></td><td>页面字段 + 编码 + 参考值</td></tr>
+<tr><td><code>04-操作手册.md</code></td><td>某流程完整可复现步骤</td></tr>
+<tr><td><code>05-踩坑记录.md</code></td><td>选择器兜底、弹窗、进程、代理等坑</td></tr>
+<tr><td><code>06-学习日志.md</code></td><td>每次学习/执行过程与结论</td></tr>
+<tr><td><code>07-功能地图.md</code></td><td>功能入口、菜单路径、页面地址、作用</td></tr>
+</tbody></table></div>
+
+<p>知识库支持多库（系统/模块各一个目录），按任务范围选用；写入一律走 <code>kb.py</code> 工具，带查重、体检、快照，避免手工编辑导致结构漂移。</p>
+</div>
+<div class="subsection" id="sub-2.3">
+<h3 class="subsection-title">2.3 能力与知识分离</h3>
+<ul>
+<li><strong>执行引擎 <code>testapt-engine</code></strong> 只回答&quot;怎么操作&quot;：UI 自动化、爬虫、工具路由、登录、报告与缺陷落库。</li>
+<li><strong>知识库</strong>只回答&quot;是什么&quot;：业务规则、字段、流程、入口。</li>
+</ul>
+
+<p>两者解耦：换一个系统，引擎不用改，换一份知识库即可复用；知识更新也不会影响执行逻辑。执行引擎为 testapt 私有资产，不对外转发或复用。</p>
+</div>
+<div class="subsection" id="sub-2.4">
+<h3 class="subsection-title">2.4 闭环与硬约束</h3>
+<p>把&quot;靠模型自觉&quot;改成&quot;机制强制&quot;：</p>
+
+<ul>
+<li><strong>自检不通过不算完成</strong>：每次学习/执行结束必须跑 <code>selfcheck.py --strict</code>，今日零沉淀或体检有硬问题即退出码非 0，必须先补写再声明完成。</li>
+<li><strong>缺陷人工复核</strong>：agent 只能记录候选缺陷，<code>人工判定</code>（是缺陷/非缺陷/已知问题/重复）只由人工修改，避免&quot;自证自判&quot;。</li>
+<li><strong>全程留痕</strong>：截图、日志、报告、缺陷库都可追溯。</li>
+</ul>
+</div>
+</section>
+<section class="content-section" id="sec-3">
+<div class="section-header">
+<div class="section-number">3</div>
+<h2 class="section-title">3. 设计架构</h2>
+</div>
+<div class="subsection" id="sub-3.1">
+<h3 class="subsection-title">3.1 分层视图</h3>
+<pre class="code-block"><code>┌─────────────────────────────────────────────┐
+│  对话层   用户自然语言指令（学习/投喂/建库/执行）  │
+├─────────────────────────────────────────────┤
+│  编排层   testapt 智能体：模式判定 · 知识自检   │
+│           三档决策（知道/不确定/不知道）· 收尾约束 │
+├─────────────────────────────────────────────┤
+│  执行层   testapt-engine：UI 自动化 · 爬虫      │
+│           工具路由（脚本 / MCP / 爬虫）· 登录重放  │
+├─────────────────────────────────────────────┤
+│  公共库   WebTools/common：auth · form · popup  │
+│           kb · report · defect · selfcheck …    │
+├─────────────────────────────────────────────┤
+│  数据层   系统知识库 · result 报告 · Log 日志截图  │
+│           缺陷库 · config 账号                  │
+└─────────────────────────────────────────────┘</code></pre>
+</div>
+<div class="subsection" id="sub-3.2">
+<h3 class="subsection-title">3.2 目录职责</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>目录</th><th>放什么</th><th>谁能改</th></tr></thead>
+<tbody>
+<tr><td><code>config/</code></td><td>账号文件（用户维护）</td><td>用户</td></tr>
+<tr><td><code>WebTools/common/</code></td><td>全局配置 + 公共库 + 执行引擎 <code>testapt-engine/</code></td><td>谨慎，改动需说明</td></tr>
+<tr><td><code>WebTools/&lt;业务&gt;/</code></td><td>日常业务脚本，按业务分目录</td><td>可新增薄脚本</td></tr>
+<tr><td><code>系统知识库/</code></td><td>多知识库，每个库一个子目录</td><td>只经 <code>kb.py</code> 写入</td></tr>
+<tr><td><code>result/</code></td><td>学习报告、测试报告</td><td>可写</td></tr>
+<tr><td><code>Log/</code></td><td>运行日志、截图、抓包、登录配方</td><td>可写</td></tr>
+<tr><td><code>缺陷库/</code></td><td>一次执行一个 <code>EXEC-*.md</code></td><td>经 <code>defect.py</code> 写入</td></tr>
+</tbody></table></div>
+</div>
+<div class="subsection" id="sub-3.3">
+<h3 class="subsection-title">3.3 前端仓库自动学习</h3>
+<p>除了页面探索，testapt 还能通过分析前端代码仓库自动发现页面路由、菜单结构和页面控件，快速建立对系统的完整认知：</p>
+<ol>
+<li><strong>配置仓库</strong>：编辑 <code>config/codescan.yaml</code>，填入仓库地址、分支、源码目录与路由前缀。</li>
+<li><strong>只读扫描</strong>：先做一次对账扫描，产出差异报告（新增页面 / 标题变化 / 路由差异 / 未挂载视图 / 新增菜单入口等）。</li>
+<li><strong>确认后写入</strong>：差异确认后写入测试资产图谱，新页面标记为 <code>partial</code> 待实测验证，不覆盖已验证节点。</li>
+<li><strong>实测转正</strong>：关键页面经实际探索验证后转为 <code>verified</code>，并补齐控件定位器。</li>
+<li><strong>持续同步</strong>：仓库每次更新后重新扫描，自动识别变更，保证知识库与源码一致。</li>
+</ol>
+<p>通过代码仓库自动学习，testapt 无需逐页人工引导即可建立页面认知地图，大幅缩短培养周期。</p>
+</div>
+</section>
+<section class="content-section" id="sec-4">
+<div class="section-header">
+<div class="section-number">4</div>
+<h2 class="section-title">4. 关键机制</h2>
+</div>
+<div class="subsection" id="sub-4.1">
+<h3 class="subsection-title">4.1 全自动登录：一次发现，长期重放</h3>
+<p>用户只需维护账号密码，首次使用自动抓取登录接口生成配方（<code>Log/login_profile/&lt;域名&gt;.json</code>），此后所有操作走 <code>login_replay</code> 纯接口重放取 Cookie，不再打开登录页。SSO 改版导致重放失败时自动重新发现；遇验证码/二次认证才切有头模式让人工介入。</p>
+</div>
+<div class="subsection" id="sub-4.2">
+<h3 class="subsection-title">4.2 工具路由：按场景选最快最稳的路径</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>场景</th><th>用什么</th></tr></thead>
+<tbody>
+<tr><td>已有脚本覆盖的固定流程</td><td>直接运行脚本（最快最稳）</td></tr>
+<tr><td>一次性/临时操作、页面有变化</td><td>playwright MCP 交互式</td></tr>
+<tr><td>无脚本但以后会重复</td><td>先 MCP 跑通，再固化为薄脚本</td></tr>
+<tr><td>纯数据抓取（接口清单、爬数据）</td><td>引擎爬虫模式</td></tr>
+</tbody></table></div>
+
+<p>新脚本要求&quot;薄&quot;：只写场景差异，通用操作一律 import 公共库，禁止整段复制。</p>
+</div>
+<div class="subsection" id="sub-4.3">
+<h3 class="subsection-title">4.3 报告与缺陷闭环</h3>
+<ul>
+<li>学习产出 <code>result/学习报告_<em>.html</code>，执行产出 <code>result/测试报告_</em>.html</code>，均为单文件 HTML、截图 base64 内嵌，可直接发送。</li>
+<li>有缺陷时写入 <code>缺陷库/EXEC-*.md</code>，一次执行一个文件，零缺陷不建文件；缺陷章节自动并入测试报告，状态以缺陷库为准。</li>
+<li>每次结束固定回执：<strong>本次 KB 条目 ID + 自检结论 + 报告路径</strong>（有缺陷附 <code>EXEC-ID</code> / <code>DEF-ID</code>）。</li>
+</ul>
+</div>
+<div class="subsection" id="sub-4.4">
+<h3 class="subsection-title">4.4 知识一致性</h3>
+<ul>
+<li>页面实际行为与知识库冲突：以页面为准，修正知识库并告知用户。</li>
+<li>模糊内容标&quot;待验证&quot;，不当结论写。</li>
+<li>定期用 <code>kb.py stale --days 30</code> 找出超期条目重新验证。</li>
+</ul>
+</div>
+</section>
+<section class="content-section" id="sec-5">
+<div class="section-header">
+<div class="section-number">5</div>
+<h2 class="section-title">5. 使用策略</h2>
+</div>
+<div class="subsection" id="sub-5.1">
+<h3 class="subsection-title">5.1 分阶段培养路线</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>阶段</th><th>时间</th><th>目标</th><th>验收</th></tr></thead>
+<tbody>
+<tr><td>认识系统</td><td>第 1–2 周</td><td>跑通登录、认识首页与主要菜单</td><td>能自动登录、列出主要入口、产出学习报告</td></tr>
+<tr><td>学习主流程</td><td>第 3–6 周</td><td>学会填表与主流程</td><td>能复现填表，字段取值有依据</td></tr>
+<tr><td>沉淀业务逻辑</td><td>第 6–8 周</td><td>持续投喂规则、纠正理解</td><td>知识库可按关键词搜到</td></tr>
+<tr><td>小功能测试</td><td>成熟期</td><td>从&quot;学&quot;转向&quot;测&quot;，先小范围再放量</td><td>报告步骤/结果/证据齐全</td></tr>
+</tbody></table></div>
+</div>
+<div class="subsection" id="sub-5.2">
+<h3 class="subsection-title">5.2 按环境控制自主度</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>环境</th><th>策略</th><th>规则</th></tr></thead>
+<tbody>
+<tr><td>sit/uat</td><td>confirm</td><td>查询/截图/抓数据可直接做；提交/审批/删除等写操作前需用户确认</td></tr>
+<tr><td>生产</td><td>deny</td><td>一律拒绝写操作</td></tr>
+</tbody></table></div>
+
+<p>判断依据是当前操作的登录域与 URL，不是用户口头说的环境；未在知识库确认的环境一律先问。</p>
+</div>
+<div class="subsection" id="sub-5.3">
+<h3 class="subsection-title">5.3 三档决策，不猜不编</h3>
+<ul>
+<li><strong>知道</strong>（知识库/引擎有明确记录）→ 直接执行</li>
+<li><strong>不确定</strong>（有部分记录但存疑）→ 先查知识库与参考数据再执行</li>
+<li><strong>不知道</strong> → 先问用户，或进学习模式探索后再执行</li>
+</ul>
+</div>
+<div class="subsection" id="sub-5.4">
+<h3 class="subsection-title">5.4 常用指令速查</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>想做什么</th><th>这样说</th></tr></thead>
+<tbody>
+<tr><td>探索页面/学业务</td><td>&quot;学习/探索/熟悉/了解 XX&quot;</td></tr>
+<tr><td>投喂知识</td><td>&quot;记一下/记住这个规则/纠正一下&quot;</td></tr>
+<tr><td>新建知识库</td><td>&quot;给 XX 建知识库&quot;</td></tr>
+<tr><td>操作/填表/审批</td><td>&quot;帮我提交/审批/填表 XX&quot;</td></tr>
+<tr><td>按用例测试</td><td>&quot;测一下/验证/功能测试 XX&quot;</td></tr>
+<tr><td>查功能在哪</td><td>&quot;XX 功能在哪/怎么进&quot;</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="content-section" id="sec-6">
+<div class="section-header">
+<div class="section-number">6</div>
+<h2 class="section-title">6. 产物与价值</h2>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>产物</th><th>位置</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>知识库条目</td><td><code>系统知识库/&lt;库&gt;/01~07.md</code></td><td>唯一长期业务记忆</td></tr>
+<tr><td>学习报告</td><td><code>result/学习报告_*.html</code></td><td>截图内嵌，单文件</td></tr>
+<tr><td>测试报告</td><td><code>result/测试报告_*.html</code></td><td>用例表/通过率/证据</td></tr>
+<tr><td>缺陷记录</td><td><code>缺陷库/EXEC-*.md</code></td><td>一次执行一个文件</td></tr>
+<tr><td>日志/截图/配方</td><td><code>Log/</code></td><td>全程可追溯</td></tr>
+<tr><td>业务脚本</td><td><code>WebTools/&lt;业务&gt;/</code></td><td>可复用操作脚本</td></tr>
+</tbody></table></div>
+
+<div class="sub-heading">对团队的价值</div>
+
+<ul>
+<li><strong>降本</strong>：重复的填表、提交、回归验证以及部分新功能测试交给数字人，人聚焦设计与判断。</li>
+<li><strong>可追溯</strong>：每条结论都有知识库条目 ID、报告路径和截图证据。</li>
+<li><strong>知识资产化</strong>：业务规则随使用不断沉淀，人员流动不影响系统知识留存。</li>
+<li><strong>越用越准</strong>：知识库越丰富，后续测试越少提问、越少返工。</li>
+</ul>
+</section>
+<section class="content-section" id="sec-7">
+<div class="section-header">
+<div class="section-number">7</div>
+<h2 class="section-title">7. 快速上手</h2>
+</div>
+<ol>
+<li><strong>打开项目</strong>：在 AI 编辑器 / Agent 客户端中打开项目文件夹即可使用，无需启动任何服务（所有逻辑由 Python CLI 工具驱动）。</li>
+<li><strong>选智能体</strong>：下拉菜单选择 <strong>自定义智能体 → testapt</strong>。</li>
+<li><strong>填账号</strong>：编辑 <code>config/accounts.local.yaml</code>，按&quot;环境 + 角色&quot;填账号密码（本机私有，不入库）。</li>
+<li><strong>给首句</strong>：带上&quot;域名 + 页面地址 + 想做什么&quot;，例如：</li>
+</ol>
+
+<pre class="code-block"><code>系统域名是 &lt;域名&gt;，先打开 https://&lt;域名&gt;/index.html#/contract/home 探索熟悉一下这个系统</code></pre>
+
+<p>可选加速：配置 <code>config/codescan.yaml</code> 接入前端代码仓库，让 testapt 自动扫描页面与菜单，快速建立系统认知地图（见 3.3 节）。</p>
+</section>
+<section class="content-section" id="sec-8">
+<div class="section-header">
+<div class="section-number">8</div>
+<h2 class="section-title">8.常见问题（FAQ）</h2>
+</div>
+<div class="sub-heading">Q：需要启动什么服务吗？</div>
+
+<p>不需要。打开项目文件夹，在编辑器中选中 testapt 智能体即可直接使用。</p>
+
+<div class="sub-heading">Q：登录失败怎么办？</div>
+
+<p>先确认 <code>config/accounts.local.yaml</code> 的账号密码和域名正确；仍失败时把报错发给它，它会尝试重新发现登录接口。遇验证码/二次认证会切有头模式让你人工完成一次。</p>
+
+<div class="sub-heading">Q：它总先问、不先做？</div>
+
+<p>正常。按&quot;知道/不确定/不知道&quot;三档处理：不知道时先问或先探索，避免编造。</p>
+
+<div class="sub-heading">Q：知识库是空的，能用吗？</div>
+
+<p>能。前期正是靠&quot;学习模式&quot;往里填，前 1–2 个月以沉淀为主。也可以配置 <code>config/codescan.yaml</code> 接入前端代码仓库，让 testapt 自动扫描页面与菜单来快速建立认知。</p>
+
+<div class="sub-heading">Q：为什么不要一上来丢大量用例？</div>
+
+<p>它还没熟悉系统，直接跑用例容易误判。先学首页和主流程，再逐步放量。</p>
+
+<div class="sub-heading">Q：报告在哪？</div>
+
+<p><code>result/</code> 下，文件名带&quot;学习报告/测试报告&quot;。它只回执路径，不自动打开浏览器。</p>
+
+<div class="sub-heading">Q：填表不知道填什么？</div>
+
+<p>给它一个已填好的详情页做参考，让它对齐字段值。</p>
+</section>
+
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+            const offset = 20;
+            const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
+        }
+    });
+});
+const sections = document.querySelectorAll('.content-section, .subsection');
+const navItems = document.querySelectorAll('.nav-item a, .nav-sub a');
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+        if (window.pageYOffset >= sec.offsetTop - 120) {
+            current = sec.id;
+        }
+    });
+    navItems.forEach(link => {
+        link.style.background = '';
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + current) {
+            link.style.background = 'rgba(13,148,136,0.10)';
+            link.style.color = '#0f766e';
+        }
+    });
+});
+</script>
+</body>
+</html>

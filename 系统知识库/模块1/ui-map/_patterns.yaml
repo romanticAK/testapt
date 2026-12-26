@@ -1,0 +1,4 @@
+# 页面控件地图 - 通用控件模式（跨页面复用，避免每页重复抄选择器）
+# 用法：页面控件里写 use: pattern.<name>，可再写 locators 覆盖/补充候选。
+# 结构参考 WebTools/common/uimap.py 顶部说明。
+patterns: {}

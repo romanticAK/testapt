@@ -1,0 +1,9 @@
+# test-digital-human
+config/accounts.local.yaml
+config/codescan.yaml
+Log/
+result/
+.kb_history/
+__pycache__/
+*.pyc
+.ruff_cache/

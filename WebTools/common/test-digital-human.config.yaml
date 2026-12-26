@@ -1,0 +1,65 @@
+# testapt 全局配置（由 testapt-bootstrap 生成，自动生成物，勿手改）
+# 所有路径均相对项目根目录，禁止写绝对路径。
+
+system:
+  name: "<系统名称>"
+  code: "<系统编码>"
+  description: "<系统说明>"
+
+default_env: "uat"
+
+# 浏览器运行方式：headless=true 后台运行不弹窗口（默认）；仅在调试、验证码、二次认证等
+# 必须人工观察时才临时改为 false，或脚本里显式传 headless=False。
+browser:
+  headless: true
+  window_size: "1920x1080"
+
+# 环境列表：只需要 base_url（域名）与写操作策略。
+# sso_url / cookie 可留空，由 login_discover 自动抓取并写入登录配方；
+# 日常登录走 login_replay 纯接口重放，不再打开浏览器。
+# policy: auto=自由执行 / confirm=写操作前需用户确认 / deny=禁止写操作
+envs:
+  uat:
+    base_url: "https://<域名>"
+    sso_url: ""
+    cookie:
+      name: ""
+      domain: ""
+      path: /
+    extra_cookies: []
+    policy: confirm
+
+paths:
+  knowledge_base: "系统知识库"
+  common_lib: "WebTools/common"
+  case_lib: "场景脚本库"
+  logs: "Log"
+  result: "result"
+
+# 多知识库：每个库都是 root 下的一个子目录，root 下不放任何散文件。
+# 库列表保存在 scopes 段（由 kb.py init 维护）；dir 为相对 root 的子目录名。
+knowledge:
+  root: "系统知识库"
+  # 新增库：python WebTools/common/kb.py init --name <名称> --type system|module
+  default_scope: "module-1"
+  scopes:
+    - id: "module-1"
+      name: "模块1"
+      type: "system"
+      dir: "模块1"
+      env: "uat"
+      note: ""
+
+login:
+  # builtin:auto = 自动发现登录接口 + 纯接口重放（默认，推荐）
+  # builtin:cas  = 已知 CAS 且配置了 sso_url / cookie 时使用
+  # project:<相对路径>.py = 自动发现失败时的兜底自定义脚本
+  adapter: "builtin:auto"
+  # 登录配方目录（按域名存放，含登录接口与 Cookie 名，不进版本库）
+  profile_dir: "Log/login_profile"
+  # 无头登录失败时是否自动切有头让人工完成验证码/MFA
+  manual_fallback: true
+
+accounts:
+  # 账号文件（分环境分角色），真实文件已加入 .gitignore
+  file: "config/accounts.local.yaml"
