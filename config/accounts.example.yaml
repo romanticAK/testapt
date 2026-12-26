@@ -1,0 +1,19 @@
+# 账号文件（模板示例；真实文件 accounts.local.yaml 含账号密码，已被 .gitignore 忽略）
+# 写法：每行「账号：xxx  密码：yyy」，按段归类；段名即角色名。
+#   默认账号：           → 角色 default
+#   其它账号（admin）：  → 角色 admin
+#   其它账号（审批人）： → 角色 approver
+# 段名可自定义：括号里的文字即角色名，按需增删段落即可。
+# 多环境需要区分时，改用 environments → roles 的 YAML 结构（见文末注释）。
+
+默认账号：
+账号：      密码：
+
+其它账号（admin）：
+账号：      密码：
+
+# YAML 结构写法（可选，多环境适用）：
+# environments:
+#   uat:
+#     roles:
+#       default: {username: "", password: ""}

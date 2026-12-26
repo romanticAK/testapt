@@ -1,0 +1,26 @@
+# 前端代码仓库扫描配置模板（frontscan.py 读取）
+# 使用方法：复制本文件为 config/codescan.yaml（codescan.yaml 不入库）后按需修改
+# 优先级：命令行参数（--repo/--branch/--src/--prefix） > 本文件 targets.<scope> > 都没有则不处理
+# 拉取使用本机 git 凭据（credential manager / SSH key），这里不要写账号密码或 token。
+#
+# 示例：
+# root: "Log/frontend"          # 可选：本地克隆根目录（相对项目根，默认 Log/frontend）
+# repos:
+#   my-web:
+#     url: "https://git.example.com/xxx/my-web.git"   # 也支持 git@ SSH / 本机已有目录
+#     branch: "main"
+#     src: "src"                # 可选，默认 src
+#     # path: "Log/frontend/my-web"                   # 可选，默认 <root>/<仓库名>
+# targets:
+#   module-1:
+#     repo: "my-web"            # 引用上面仓库
+#     prefix: "/xxx"
+#   # 也可内联（不引用 repos）：
+#   # module-1:
+#   #   url: "..."
+#   #   branch: "main"
+#   #   prefix: "/xxx"
+
+root: "Log/frontend"
+repos: {}
+targets: {}

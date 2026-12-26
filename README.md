@@ -51,7 +51,7 @@
 ```bash
 # ① 在 AI 编辑器 / Agent 客户端中打开本项目文件夹（无需启动任何服务）
 
-# ② 填写账号：编辑 config/accounts.local.yaml（按"环境+角色"，本机私有不入库）
+# ② 填写账号：复制 config/accounts.example.yaml 为 accounts.local.yaml 后填入账号（按"环境+角色"，本机私有不入库）
 
 # ③ 选中自定义智能体 testapt，发送第一句话：
 #    系统域名是 <域名>，先打开 https://<域名>/index.html#/home 探索熟悉一下这个系统
@@ -59,7 +59,7 @@
 
 ### 3. 可选：接入前端仓库加速学习
 
-编辑 `config/codescan.yaml` 填入仓库地址与分支，然后对 testapt 说"帮我扫一下这个前端仓库，找出所有页面和菜单"。
+编辑 `config/codescan.yaml`（复制 `config/codescan.example.yaml` 为模板）填入仓库地址与分支，然后对 testapt 说"帮我扫一下这个前端仓库，找出所有页面和菜单"。
 
 ## 项目结构
 
